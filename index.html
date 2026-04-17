@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>AmourFlix - Movie Store</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f4f4;
+        color: black;
+        transition: 0.3s;
+        padding: 20px;
+    }
+
+    body.dark {
+        background: #121212;
+        color: white;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff4757;
+    }
+
+    .controls {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input, select, button {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    #movieList {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .movie {
+        background: white;
+        margin: 15px;
+        width: 260px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    body.dark .movie {
+        background: #1e1e1e;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .movie:hover {
+        transform: translateY(-10px);
+    }
+
+    .movie img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+    }
+
+    .info {
+        padding: 15px;
+    }
+
+    .price-tag {
+        color: #ff4757;
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1> 🍰 AmourFlix </h1>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="ค้นหาชื่อหนัง...">
+    
+    <select id="genreFilter">
+        <option value="all">ทุกประเภท (All)</option>
+        <option value="Action">Action (แอคชั่น)</option>
+        <option value="Romance">Romance (โรแมนติก)</option>
+        <option value="Drama">Drama (ดราม่า)</option>
+        <option value="Sci-fi">Sci-fi (วิทยาศาสตร์)</option>
+    </select>
+
+    <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+</div>
+
+<div id="movieList"></div>
+
+<script>
+let allMovies = [];
+
+// ดึงข้อมูลจากไฟล์ data.json
+fetch('data.json')
+.then(res => res.json())
+.then(data => {
+    allMovies = data;
+    displayMovies(data);
+})
+.catch(err => console.error("Error loading JSON:", err));
+
+function displayMovies(movies) {
+    const container = document.getElementById('movieList');
+    container.innerHTML = "";
+
+    movies.forEach(movie => {
+        const div = document.createElement('div');
+        div.className = 'movie';
+
+        // กำหนดราคาเริ่มต้น 99 หากใน JSON ไม่ได้ใส่ราคาไว้
+        const moviePrice = movie.price ? movie.price : 99;
+
+        div.innerHTML = `
+            <img src="${movie.image}" onerror="this.src='https://via.placeholder.com/250x350?text=No+Image'">
+            <div class="info">
+                <h3>${movie.title}</h3>
+                <p>ปี: ${movie.year}</p>
+                <p>หมวดหมู่: ${movie.genre}</p>
+                <p>⭐ เรตติ้ง: ${movie.rating}</p>
+                <div class="price-tag">ราคา: ${movie.price} บาท</div>
+            </div>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+// ระบบค้นหาและกรองข้อมูล
+function filterMovies() {
+    const searchText = document.getElementById('search').value.toLowerCase();
+    const genre = document.getElementById('genreFilter').value;
+
+    let filtered = allMovies.filter(movie => {
+        const matchSearch = movie.title.toLowerCase().includes(searchText);
+        // ใช้ .includes เพราะใน JSON genre เป็นแบบ "Romance/Comedy"
+        const matchGenre = genre === "all" || movie.genre.includes(genre); 
+        return matchSearch && matchGenre;
+    });
+
+    displayMovies(filtered);
+}
+
+document.getElementById('search').addEventListener('input', filterMovies);
+document.getElementById('genreFilter').addEventListener('change', filterMovies);
+
+function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>

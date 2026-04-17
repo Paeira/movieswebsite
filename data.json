@@ -1,0 +1,105 @@
+[
+  {
+    "title": "(500) Days of Summer",
+    "year": 2009,
+    "genre": "Romance/Comedy",
+    "rating": 7.8,
+    "price": 199,
+    "image": "500 Days of Summer_.webp"
+  },
+  {
+    "title": "Call Me By Your Name",
+    "year": 2017,
+    "genre": "Romance/Drama",
+    "rating": 8.4,
+    "price": 120,
+    "image": "callmeby.jpg"
+  },
+  {
+    "title": "La La Land",
+    "year": 2016,
+    "genre": "Musical/Romance",
+    "rating": 8.5,
+    "price": 135,
+    "image": "La La Land - 2016.webp"
+  },
+  {
+    "title": "Chungking Express",
+    "year": 1994,
+    "genre": "Romance/Crime",
+    "rating": 8.6,
+    "price": 199,
+    "image": "chungking.webp"
+  },
+  {
+    "title": "Happy Together",
+    "year": 1997,
+    "genre": "Romance/Drama",
+    "rating": 7.8,
+    "price": 199,
+    "image": "Happytogether.jpg"
+  },
+  {
+    "title": "The Avengers",
+    "year": 2012,
+    "genre": "Action/Adventure",
+    "rating": 8,
+    "price": 179,
+    "image": "Infinity-War.jpg"
+    
+  },
+  {
+    "title": "Bangkok Traffic (Love) Story",
+    "year": 2009,
+    "genre": "Romance/Comedy",
+    "rating": 7.1,
+    "price": 179,
+    "image": "e7a414d7d2ca81be94efd01ba3226760_1549451688.jpg"
+    
+  },
+  {
+    "title": "Love of Siam (รักแห่งสยาม)",
+    "year": 2007,
+    "genre": "Romance/Thriller",
+    "rating": 7.7,
+    "price": 169,
+    "image": "757loveofsiam03.jpg"
+    
+  },
+  {
+    "title": "Spider-Man",
+    "year": 2002,
+    "genre": "Action/Sci-fi",
+    "rating": 7.4,
+    "price": 179,
+    "image": "images.jpg"
+    
+  },
+  {
+    "title": "Iron Man",
+    "year": 2008,
+    "genre": "Action/Sci-fi",
+    "rating": 7.9,
+    "price": 159,
+    "image": "277216R1.jpg"
+    
+  },
+  {
+    "title": "Black Panther",
+    "year": 2018,
+    "genre": "Action/Sci-fi",
+    "rating": 7.3,
+    "price": 179,
+    "image": "Black-Panther.jpg"
+    
+  },
+  {
+    "title": "Titanic",
+    "year": 1997,
+    "genre": "Romance/Adventure",
+    "rating": 8,
+    "price": 199,
+    "image": "Titanic.jpg"
+    
+  }
+]
